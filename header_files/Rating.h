@@ -4,7 +4,6 @@
 // Leen Alkaissi 20250775
 // Juman Elsayeh 20250068
 // Sereen Alkaraki 20250293
-//Rating
 #pragma once
 
 class Rating
@@ -12,19 +11,14 @@ class Rating
     int rating_sum;
     int rating_count;
 public:
-    Rating();
+    Rating(); //default constructor
+    ~Rating(); //destructor
 
-    void setRating(int rating);
-    int getRatingSum()const;
-    int getRatingCount()const;
-    double getAvg()const;
+    int getRatingSum()const; //rating sum getter
+    int getRatingCount()const; // rating count getter
 
-    int addRating(int rating);
-    bool validRating(int rating)const;
-    double calcAvg()const;
-    ~Rating();
-
-
-
+    bool addRating(int rating); //checks if rating is valid, if yes it will update sum and count
+    bool validRating(int rating)const; //checks if rating is valid
+    double calcAvg()const; //calculates the average rating as a double
 
 };
