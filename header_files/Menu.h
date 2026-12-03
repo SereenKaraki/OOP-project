@@ -8,7 +8,7 @@
 #include "MenuItem"
 class Menu{
 private:
-	MenuItem** items;
+	MenuItem* items;
 	int capacity;
 	int count;
 public:
