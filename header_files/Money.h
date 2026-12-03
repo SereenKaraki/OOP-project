@@ -10,19 +10,19 @@ class Money
 {
 	int fils;
 public:
-	Money(int fils = 0);
-	Money(const Money& source); 
-	~Money();
+	Money(int dinars = 0,int fils = 0); //default constructor with fils and dinars default value=0
+	Money(const Money& source); //copy constructor
+	~Money(); //destructor
 
-	void setFils(int fills_);
+	void setFils(int fils _); // fils setter that ensures that the value cannot be negative
 
-	int getDinars()const;
-	int getFils()const;
+	double getDinars()const; //dinar getters, returns fils/100
+	int getFils()const; //fils getter,returns fils
 
-	Money Addition(const Money& source)const;
-	Money Subtraction(const Money& source)const;
-	Money Multiplication(const Money& source,int quantity)const;
-	int compareTo(const Money& source)const;
+	Money Addition(const Money& source)const; //adds the price of the caller object to the called object and returns an object with the new price
+	Money Subtraction(const Money& source)const; //subtracts the price of the caller object to the called object and returns an object with the new price ( negative values returned as 0 )
+	Money Multiplication(int quantity)const; //multiplies the price of the object by the quantity ordered and returns new price
+	int compareTo(const Money& source)const; // return 1 if caller object is greater, return -1 if called object is greater, return 0 if equal
 
-	void printMoney()const;
+	void printMoney()const; //displays JD to three decimal places 
 };
