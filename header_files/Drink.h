@@ -5,24 +5,28 @@
 // Juman Alsayeh 20250068
 // Sereen Alkaraki 20250293
 #pragma once
+#include <string>
 #include "Money.h"
 
-class Drink {
-private:
+class Drink 
+{
 	char size;
-	std::string temperature;
+	string temperature;
+
 public:
 	Drink(); //default constructor
-	Drink(char size, const std::string& temperature); //paramterized constructor
+	Drink(char size,const string temp); //paramterized constructor
 	~Drink(); //destructor
-	//getters
-	std::string getTemperature() const;
-	char getSize() const;
+
 	//setters
 	void setSize(char size);
-	void setTemperature(std::string& temperature);
-	
+	void setTemp(const string temp);
 
+	//getters
+	char getSize()const;
+	string getTemperature()const;
+	
+	Money calcPrice(const Money& price,int amount)const; //price a given quantity
 };
 
 
