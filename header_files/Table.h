@@ -1,13 +1,10 @@
-
-//Table.h
-#pragma once
-
 // Group Members:
 // Name:Layan Seyam          ID: 20250326
 // Name:Rania Aldouri        ID: 20251148
 // Name:Juman Elsayeh        ID: 20250068
 // Name:Sereen Alkaraki      ID: 20250293
 // Name:Leen Alkaissi        ID: 20250775
+#pragma once
 
 class Table
 {
