@@ -13,7 +13,7 @@ class Dessert {
 private:
     bool HasNuts;
     Rating DessertRating;
-
+    // relationship is INHERITANCE not composition, so there shouldnt be a rating data member or functions
 public:
     Dessert();//default constructor
     Dessert(bool hasNuts,Rating& DessertRating); //paramterized constructor
@@ -26,7 +26,7 @@ public:
     void setHasNuts(bool HasNuts);
     void setDessertRating(int r);
 
- 
+    Money calcPrice(const Money& price, int amount)const; //price a given quantity
 };
 
 
