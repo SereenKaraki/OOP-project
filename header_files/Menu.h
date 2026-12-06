@@ -8,7 +8,7 @@
 #include "MenuItem"
 class Menu{
 private:
-	MenuItem* items;
+	MenuItem** items;
 	int capacity;
 	int count;
 public:
@@ -16,8 +16,13 @@ public:
 	Menu(int capacity);
 	Menu(const Menu& other);
 	~Menu();
+
 	bool addItem(MenuItem* item);
 	MenuItem* getItem(int position) const;
+
+	void setCapacity(int capacity);
+	void setCount(int count_);
+
 	int getCount()const;
 	int getCapacity()const;
 };
