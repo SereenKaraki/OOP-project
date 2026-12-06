@@ -9,17 +9,16 @@ using namespace std;
 
 class Waiter {
 private:
-    int waiterId;
+    const int waiterId;
     string name;
 
 public:
     Waiter(int id, string waiterName);
 
+    void setName(string waiterName);
+
     int getWaiterId() const;
     string getName() const;
-
-    void setWaiterId(int id);
-    void setName(string waiterName);
 
     void printWaiterInfo() const;
 };
