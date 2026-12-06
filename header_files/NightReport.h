@@ -5,7 +5,6 @@ class NightReport {
 
 public:
 
-    NightReport();
 
     void printReport (const Restaurant& restaurant) const;
 
