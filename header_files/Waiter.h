@@ -3,22 +3,23 @@
 // Leen Alkaissi 20250775
 // Juman Alsayeh 20250068
 // Sereen Alkaraki 20250293
+
 #pragma once
 #include <string>
 using namespace std;
 
 class Waiter {
 private:
-    const int waiterId;
-    string name;
+    const int waiterId; //unchanging waiter staff number
+    string name; //waiter's name
 
 public:
-    Waiter(int id, string waiterName);
+    Waiter(int id, string waiterName); //constructor initializing constant waiter ID and name
 
-    void setName(string waiterName);
+    void setName(string waiterName); //updates the waiter's name
 
-    int getWaiterId() const;
-    string getName() const;
+    int getWaiterId() const; //returns the constant waiter ID
+    string getName() const; //returns the waiter's name
 
-    void printWaiterInfo() const;
+    void printWaiterInfo() const; //prints waiter information
 };
