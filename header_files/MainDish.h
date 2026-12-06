@@ -5,11 +5,9 @@
 // Sereen Alkaraki 20250293
 
 #pragma once
-#include <string>
-using namespace std;
 
-class MainDish {
-private:
+class MainDish 
+{
     int spiceLevel;
     int preparationTime;
 
