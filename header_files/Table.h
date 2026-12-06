@@ -12,23 +12,33 @@
 class Table
 {
 private:
-	int tableNumber;
-	int seatCapacity;
-	int currentGroupSize;
-	int orderQuantities[50];
-	bool occupied;
+	const int tableNumber;
+	const int seatCapacity;
+	int groupSize;
+	int orderQuantity[50];
+	bool isOccupied;
 	bool hasBeenUsed;
+	int guestsServed;
 
 public:
 	Table();
-	Table(int number, int seats);
-	bool seatGroup(int groupSize);
-	bool addOrder(int position, int quantity);
-	void clearAfterPayment();
-	int getTableNumber()const;
-	int GetSeatCapacity()const;
-	int getCurrentGroupSize()const;
-	int getOrderQuantity(int position) const;
+	Table(int tableNumber_, int seatCapacity_,int groupSize_);
+
+	void setTableNumber(int number);
+    void setSeatCapacity(int seats);
+
+	int getTableNumber() const;
+    int getSeatCapacity() const;
+    int getCurrentGroupSize() const;
+    int getTotalGuestsServed() const;
+
 	bool isOccupied()const;
 	bool wasUsed()const;
+	bool hasPaid()const;
+	bool seatGroup(int groupSize);
+	bool addOrder(int position, int quantity);
+
+	void clearAfterPayment();
+
+
 };
