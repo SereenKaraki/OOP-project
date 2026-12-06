@@ -5,7 +5,6 @@
 // Juman Elsayeh 20250068
 // Sereen Alkaraki 20250293
 #pragma once
-
 #include <iostream>
 #include "Money.h"
 #include "MenuItem.h"
