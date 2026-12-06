@@ -10,21 +10,18 @@ using namespace std;
 
 class MainDish {
 private:
-    string dishName;
-    double price;
-    bool available;
+    int spiceLevel;
+    int preparationTime;
 
 public:
     MainDish();
-    MainDish(string name, double dishPrice, bool isAvailable);
+    MainDish(int spiceLevel_,int preparationTime_);
 
-    string getDishName() const;
-    double getPrice() const;
-    bool isAvailable() const;
+    void setSpiceLevel(int spiceLevel_);
+    void setTime(int preparationTime_);
 
-    void setDishName(string name);
-    void setPrice(double newPrice);
-    void setAvailability(bool status);
+    int getSpiceLevel()const;
+    int getTime()const;
 
     void displayDish() const;
 };
