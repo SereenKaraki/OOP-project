@@ -1,5 +1,5 @@
 #pragma once
-class Restaurant;
+#include "Resturant.h"
 
 class NightReport {
 
