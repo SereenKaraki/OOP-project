@@ -1,13 +1,20 @@
+//Group members:
+// Layan Seyam 20250326
+// Rania Aldouri 20251148
+// Leen Alkaissi 20250775
+// Juman Alsayeh 20250068
+// Sereen Alkaraki 20250293
 #pragma once
-#include <Menu.h>
-#include <Table.h>
+#include "Menu.h"
+#include "Table.h"
+#include "Money.h"
 
 class Restaurant
 {
 	friend class NightReport;
 	Menu menu;
 	Table tables[20];
-	const int HouseSpecialID
+	const int HouseSpecialID;
 
 public:
 
@@ -17,14 +24,18 @@ public:
     ~Restaurant();
 
     int getHouseSpecial()const;
-    Menu& getMenu()const;
+    const Menu& getMenu()const;
 
 
     int coordGroup(int groupSize);
+	
     bool addMenuItem(MenuItem& object);
 
-    bool coordOrder(int tableNumber, int itemID, int quantity);
     bool calcBill(int tableNumber, Money& object) const;
-    bool coordPayment(int tableNumber, int payers,int tipPercentage);
+
+	int coordGroup(int groupSize);
+	bool coordOrder(int tableNumber, int itemID, int quantity);
+    bool coordPayment(int tableNumber, int payers, int tip);
+
 
 };
