@@ -22,7 +22,6 @@ public:
     
     //setters
     void setHasNuts(bool HasNuts);
-    void setDessertRating(int r);
 
     Money calcPrice(const Money& price, int quantity)const; //price a given quantity (item price * quantity)
 };
