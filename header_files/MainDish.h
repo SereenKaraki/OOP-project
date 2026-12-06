@@ -6,20 +6,20 @@
 
 #pragma once
 
-class MainDish 
+class MainDish
 {
-    int spiceLevel;
-    int preparationTime;
+    int spiceLevel; //spice level from 0 to 3
+    int preparationTime; //preparation time in minutes
 
 public:
-    MainDish();
-    MainDish(int spiceLevel_,int preparationTime_);
+    MainDish(); //default constructor
+    MainDish(int spiceLevel_, int preparationTime_); //parameterized constructor with spice level and preparation time
 
-    void setSpiceLevel(int spiceLevel_);
-    void setTime(int preparationTime_);
+    void setSpiceLevel(int spiceLevel_); //sets spice level if within valid range (0-3)
+    void setTime(int preparationTime_); //sets preparation time in minutes
 
-    int getSpiceLevel()const;
-    int getTime()const;
+    int getSpiceLevel() const; //returns the spice level
+    int getTime() const; //returns the preparation time in minutes
 
-    void displayDish() const;
+    void displayDish() const; //displays main dish details
 };
