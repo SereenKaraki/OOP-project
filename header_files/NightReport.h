@@ -4,18 +4,24 @@
 // Leen Alkaissi 20250775
 // Juman Elsayeh 20250068
 // Sereen Alkaraki 20250293
-#pragma once
-#include "Resturant.h"
+
+#ifndef NIGHTREPORT_H
+#define NIGHTREPORT_H
+
+#include "Restaurant.h"
 
 class NightReport {
 
 public:
 
+    // three public member functions
+    
+    void printReport (const Restaurant& restaurant) const; // Prints the evening report, lists each used table once, and the totals
 
-    void printReport (const Restaurant& restaurant) const;
+    int countUsedTables(const Restaurant& restaurant) const; // Returns how many tables seated at least one group (counting each table once)
 
-    int countUsedTables(const Restaurant& restaurant) const;
+    int countGuestsServed(const Restaurant& restaurant) const; // Returns how many guests finished paying (unpaid groups not counted)
 
-    int countGuestsServed(const Restaurant& restaurant) const;
 };
 
+#endif
