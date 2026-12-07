@@ -9,14 +9,17 @@
 #define PAYING_H
 
 #include <iostream>
-#include "Money.h" // Money is a known type in these declarations.
+#include "Money.h" 
 #include "MenuItem.h"
 
-bool addTip(Money& bill, int percentage = 0);
-
-bool splitBill(const Money& finalT, int numPeople, Money shares[], int max);
+bool addTip(Money& bill, int percentage = 0); // Adds a percentage tip to the bill (returns false if percentage < 0)
 
 
-void printReceipt(const MenuItem& item, int quantity, const Money& lineTotal);
+bool splitBill(const Money& finalT, int numPeople, Money shares[], int maxShare); // Splits finalT equally among numPeople into shares[] giving leftover fils to the first shares (returns false if numPeople<1 or exceeds maxShare)
+
+
+
+void printReceipt(const MenuItem& item, int quantity, const Money& lineTotal); // Prints one receipt line with the item's name, quantity, and line total
+
 
 #endif
