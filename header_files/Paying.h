@@ -12,6 +12,8 @@
 #include "Money.h" 
 #include "MenuItem.h"
 
+// Three free non-member functions
+
 bool addTip(Money& bill, int percentage = 0); // Adds a percentage tip to the bill (returns false if percentage < 0)
 
 
