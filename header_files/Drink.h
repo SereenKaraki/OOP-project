@@ -26,7 +26,7 @@ public:
 	char getSize()const; //returns the size of the drink (small / regular / large)
 	string getTemperature()const; // returns the tempareture of the drink (iced / hot)
 	
-	Money calcPrice(const Money& price,int amount)const; // calculates the price of the drink
+	Money calcPrice(const Money& price,int amount)const; // calculates the price of a given quantity
 };
 
 
