@@ -17,10 +17,10 @@ public:
     ~Dessert(); //destructor
 
     //getters
-    bool getHasNuts() const;
+    bool getHasNuts() const; // returns true or false if the dessert contains nuts
     
     //setters
-    void setHasNuts(bool HasNuts);
+    void setHasNuts(bool HasNuts); // sets whether the desseret contains nuts
 
-    Money calcPrice(const Money& price, int quantity)const; //price a given quantity (item price * quantity)
+    Money calcPrice(const Money& price, int quantity)const; //calculates the price a given quantity (item price * quantity)
 };
