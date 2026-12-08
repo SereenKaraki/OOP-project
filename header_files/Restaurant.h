@@ -26,16 +26,15 @@ public:
     int getHouseSpecial()const;
     const Menu& getMenu()const;
 
-
-    int coordGroup(int groupSize);
 	
     bool addMenuItem(MenuItem& object);
 
     bool calcBill(int tableNumber, Money& object) const;
+    bool printBill(int tableNumber, int tip = 0) const;
 
 	int coordGroup(int groupSize);
 	bool coordOrder(int tableNumber, int itemID, int quantity);
-    bool coordPayment(int tableNumber, int payers, int tip);
+    bool coordPayment(int tableNumber, int payers, int tip = 0);
 
 
 };
