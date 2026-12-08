@@ -19,14 +19,14 @@ public:
 	~Drink(); //destructor
 
 	//setters
-	void setSize(char size);
-	void setTemp(const string temp);
+	void setSize(char size); //to set the size of the drink (small/ regular/ large)
+	void setTemp(const string temp); // to set the tempareture of the drink (iced/ hot)
 
 	//getters
-	char getSize()const;
-	string getTemperature()const;
+	char getSize()const; // to get the size of the drink (small/ regular/ large)
+	string getTemperature()const; // to get the tempareture of the drink
 	
-	Money calcPrice(const Money& price,int amount)const; //price a given quantity
+	Money calcPrice(const Money& price,int amount)const; //to calculate the price of the drink
 };
 
 
