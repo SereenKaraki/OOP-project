@@ -19,7 +19,7 @@ public:
 	~Menu();
 
 	bool addItem(MenuItem* item);//adds an item to the menu
-	MenuItem* getItem(int position) const;//this function will return the place of the current item or it will return nullptr if the place is wrong
+	MenuItem* getItem(int position) const;//this function will return the place of the current item
 
 	void setCapacity(int capacity);//setting how many items can the menu hold
 	void setCount(int count_);//setting the current number of items in menu
