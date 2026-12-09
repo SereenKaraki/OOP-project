@@ -12,7 +12,7 @@ private:
 	const int tableNumber;
 	const int seatCapacity;
 	int groupSize;
-	int orderQuantity[50];//array of size 50 every slot repreasents a menu item (index = item number) it will store how many times the current table ordered each item 
+	int orderQuantity[50]; 
 	bool isOccupied;
 	bool hasBeenUsed;
 	int guestsServed;
@@ -32,10 +32,10 @@ public:
 	bool isOccupied()const;//to return if the current table has people in it or not
 	bool wasUsed()const;//to return if the current table has been used by people or not
 	bool hasPaid()const;//to return if the current table has paid or not
-	bool seatGroup(int groupSize);//a function that is responsible for counting how many people will fit the table capacity and returning true if the number fits
-	bool addOrder(int position, int quantity);//this function will record an order for the current table and how many items it ordered orderquantity[position](goes with resturant class)
+	bool seatGroup(int groupSize);//a function that is responsible for counting how many people will fit the table capacity 
+	bool addOrder(int position, int quantity);//this function will record an order for the current table 
 
-	void clearAfterPayment();//everything about the table that has been used will go back to the beginning
+	void clearAfterPayment();//everything about the current table will be cleared
 
 
 };
