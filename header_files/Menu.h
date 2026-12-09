@@ -7,9 +7,9 @@
 #pragma once
 #include "MenuItem"
 
-class Menu{//this class is working with menuitem by managing the menu including storing the menu items and organizing them
+class Menu{
 private:
-	MenuItem** items;//a dynamic array of pointers each element in the array will point to one menuitem in the menu
+	MenuItem** items;//a dynamic array of pointers 
 	int capacity;//this variable is responsible for how many items should be in the menu
 	int count;//this variable will count how many items are stored in the menu currently
 public:
@@ -18,7 +18,7 @@ public:
 	Menu(const Menu& other);//CC that makes a copy of the menu 
 	~Menu();
 
-	bool addItem(MenuItem* item);//adds an item to the menu and checks if the menu is full or the item is null
+	bool addItem(MenuItem* item);//adds an item to the menu
 	MenuItem* getItem(int position) const;//this function will return the place of the current item or it will return nullptr if the place is wrong
 
 	void setCapacity(int capacity);//setting how many items can the menu hold
