@@ -6,21 +6,26 @@
 // Sereen Alkaraki 20250293
 
 #pragma once
+#include <iostream>
+#include "Money.h"
+#include "MenuItem.h"
+using namespace std;
 
-class Dessert {
+class Dessert:public MenuItem {
 private:
     bool HasNuts;
-    //relationship is INHERITANCE not composition, so there shouldnt be a rating data member or functions
+    // relationship is INHERITANCE not composition, so there shouldn't be a rating data member or functions
 public:
-    Dessert();//default constructor
-    Dessert(bool hasNuts=true); //paramterized constructor
-    ~Dessert(); //destructor
-
-    //getters
-    bool getHasNuts() const; // returns true or false if the dessert contains nuts
-    
-    //setters
-    void setHasNuts(bool HasNuts); // sets whether the desseret contains nuts
-
-    Money calcPrice(const Money& price, int quantity)const; //calculates the price a given quantity (item price * quantity)
+    Dessert() : MenuItem(), HasNuts(false) {}                        // default constructor
+    Dessert(const Money& p, int stock, const char* name, const char* desc, bool hasNuts)
+        : MenuItem(p, stock, name, desc), HasNuts(hasNuts) {
+    }        // parameterized constructor
+    ~Dessert() {}                                                    // destructor
+    // getters
+    bool getHasNuts() const { return HasNuts; }
+    // setters
+    void setHasNuts(bool HasNuts) { this->HasNuts = HasNuts; }
+    // every 3rd portion is free (3 portions cost the price of 2)
+    Money calcPrice(const Money& price, int quantity) const {
+    }
 };
