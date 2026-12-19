@@ -1,27 +1,53 @@
-// Group members:
+//Group members:
 // Layan Seyam 20250326
 // Rania Aldouri 20251148
 // Leen Alkaissi 20250775
-// Juman Elsayeh 20250068
+// Juman Alsayeh 20250068
 // Sereen Alkaraki 20250293
-
-#ifndef PAYING_H
-#define PAYING_H
-
+#pragma once
 #include <iostream>
-#include "Money.h" 
+#include "Money.h"
 #include "MenuItem.h"
 
-// Three free non-member functions
+//3 free non member functions
+//adds a percentage tip to the bill, returns false if percentage is negative(rounds down to whole fils)
+bool addTip(Money& bill, int percentage = 0) 
+{
+	if (percentage < 0 || bill.getFils() < 0)
+		return false;
 
-bool addTip(Money& bill, int percentage = 0); // Adds a percentage tip to the bill (returns false if percentage < 0)
+	int tip = (bill.getFils() * percentage) / 100;
+	bill = Money(0, bill.getFils() + tip);
+	return true;
+}
 
+//splits final bill equally among number of people into shares[] gives leftover fils to the first shares(returns false if numPeople < 1 or exceeds maxShare)
+bool splitBill(const Money & final, int numPeople, Money shares[], int max)
+{
+	if (numPeople <= 0 || numPeople > max || shares == nullptr || final.getFils() < 0)
+		return false;
 
-bool splitBill(const Money& finalT, int numPeople, Money shares[], int maxShare); // Splits finalT equally among numPeople into shares[] giving leftover fils to the first shares (returns false if numPeople<1 or exceeds maxShare)
+	int total = final.getFils();
+	int each = total / numPeople;
+	int remainder = total % numPeople;
 
+	for (int i = 0; i < numPeople; i++)
+	{
+		int amount = each;
+		if (i < remainder)
+			amount++;
+		shares[i] = Money(0, amount);
+	}
+	return true;
+}
 
+//prints one receipt line with the item's name, quantity, and line total
+void printReceipt(const MenuItem& item, int quantity, const Money& lineTotal) 
+{
+	if (quantity <= 0)
+		return;
 
-void printReceipt(const MenuItem& item, int quantity, const Money& lineTotal); // Prints one receipt line with the item's name, quantity, and line total
-
-
-#endif
+	cout << quantity << " x " << item.getName() << " = ";
+	lineTotal.printMoney();
+	cout << endl;
+}
