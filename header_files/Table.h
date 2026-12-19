@@ -9,33 +9,117 @@
 class Table
 {
 private:
-	const int tableNumber;
-	const int seatCapacity;
-	int groupSize;
-	int orderQuantity[50]; 
-	bool isOccupied;
-	bool hasBeenUsed;
-	int guestsServed;
+	int tableNumber = 0;
+	int seatCapacity = 0;
+	int groupSize = 0;
+	int guestsServed = 0;
+	int paidgroups = 0;//this variable will count how many groups completed their payment
+
+	static const int orders_num = 50;
+
+	//array of size 50 every slot repreasents a menu item (index = item number) it will store how many times the current table ordered each item 
+	int orderQuantity[orders_num];
+
+	bool occupied = false;
+	bool hasBeenUsed = false;
+	bool paid = false;
 
 public:
-	Table();
-	Table(int tableNumber_, int seatCapacity_,int groupSize_);
+	//default constructor
+	Table() = default;
+	//parametrized constructor
+	Table(int tableNumber_, int seatCapacity_, int groupSize_);
+	//destructor
+	~Table() = default;
 
-	void setTableNumber(int number);//to set a number for the current table
-    void setSeatCapacity(int seats);//to set how many people will sit in the current table
+	//to set a number for the current table
+	void setTableNumber(int number)
+	{
+		if (number > 0)
+			tableNumber = number;
+	}
 
-	int getTableNumber() const;//to return the current table number
-    int getSeatCapacity() const;//to return how many people could the table fit
-    int getCurrentGroupSize() const;//to return how many people in the table
-    int getTotalGuestsServed() const;//to return how many guests has the waiter served
+	//to set how many people will sit in the current table
+	void setSeatCapacity(int seats)
+	{
+		if (seats > 0)
+			seatCapacity = seats;
+	}
 
-	bool isOccupied()const;//to return if the current table has people in it or not
-	bool wasUsed()const;//to return if the current table has been used by people or not
-	bool hasPaid()const;//to return if the current table has paid or not
-	bool seatGroup(int groupSize);//a function that is responsible for counting how many people will fit the table capacity 
-	bool addOrder(int position, int quantity);//this function will record an order for the current table 
+	//to return the current table number
+	int getTableNumber() const {return tableNumber;}
 
-	void clearAfterPayment();//everything about the current table will be cleared
+	//to return how many people could the table fit
+	int getSeatCapacity() const { return seatCapacity; }
+
+	//to return how many people in the table
+	int getCurrentGroupSize() const { return groupSize; }
+
+	//return the order quantity in the given position
+	int getOrderQuantity(int position) const
+	{
+		if (position < 0 || position >= orders_num)
+			return 0;
+
+		return orderQuantity[position];
+	}
+
+	//to return how many guests has the waiter served
+	int getTotalGuestsServed() const { return guestsServed; }
+
+	int getPaidGroups() const { return paidgroups; }
+
+	//static accessor
+	static int getOrders() { return order_num; } 
+
+	//to return if the current table has people in it or not
+	bool isOccupied()const { return occupied; }
+
+	//to return if the current table has been used by people or not
+	bool wasUsed()const { return hasBeenUsed; }
+
+	//to return if the current table has paid or not
+	bool hasPaid()const { return paid; }
+
+	//a function that is responsible for counting how many people will fit the table capacity and returning true if the number fits
+	bool seatGroup(int groupSize)
+	{
+		if (size <= 0 || size > seatCapacity || occupied)
+			return false;
+
+		groupSize = size;
+		occupied = true;
+		hasBeenUsed = true;
+		paid = false;
+		return true;
+	}
+
+	//this function will record an order for the current table and how many items it ordered orderquantity[position](goes with resturant class)
+	bool addOrder(int position, int quantity)
+	{
+		if (!occupied || position < 0 || position >= order_num || quantity <= 0)
+			return false;
+
+		orderQuantity[position] += quantity;
+		return true;
+	}
+
+	//everything about the table that has been used will go back to the beginning but it still preserves table history
+	void clearAfterPayment()
+	{
+		if (!occupied)
+			return;
+
+		guestServed += groupSize;
+		paidGroups++;
+		paid = true;
+
+		groupSize = 0;
+		occupied = false;
+
+		for (int i; i < orders_num; i++)
+			orderQuantity[i] = 0;
+	}
 
 
 };
