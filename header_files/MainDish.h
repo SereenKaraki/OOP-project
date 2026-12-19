@@ -65,7 +65,7 @@ public:
         return preparationTime;
     }
 
-    void printDetails() const override { //prints shared item details followed by dish details
+    virtual void printDetails() const  { //prints shared item details followed by dish details
         MenuItem::printDetails();
         cout << " | spice " << spiceLevel << "/3 | prep " << preparationTime << " min";
     }
