@@ -5,27 +5,93 @@
 // Name:Sereen Alkaraki      ID: 20250293
 // Name:Leen Alkaissi        ID: 20250775
 #pragma once
-#include "MenuItem"
+#include "MenuItem.h"
 
-class Menu{
-private:
-	MenuItem** items;//a dynamic array of pointers 
+class Menu 
+{ 
+
+	MenuItem** items;//a dynamic array of pointers each element in the array will point to one menuitem in the menu
+	//it points to the pointer array
+	static const int max_capacity=50;//this variable is responsible for how many items should be in the menu
 	int capacity;//this variable is responsible for how many items should be in the menu
 	int count;//this variable will count how many items are stored in the menu currently
 public:
-	Menu();
-	Menu(int capacity);
-	Menu(const Menu& other);//CC that makes a copy of the menu 
-	~Menu();
+	Menu(int capacity_)
+	{	
+		items = new MenuItem*[capacity_];
+		this->capacity = capacity_;
+		count = 0;
+	}
 
-	bool addItem(MenuItem* item);//adds an item to the menu
-	MenuItem* getItem(int position) const;//this function will return the place of the current item
+	Menu(const Menu& other)//CC that makes a copy of the menu 
+	{
+		capacity = other.capacity;
+		count = other.count;
 
-	void setCapacity(int capacity);//setting how many items can the menu hold
-	void setCount(int count_);//setting the current number of items in menu
+		items = new MenuItem * [capacity];
+		for (int i = 0; i < count; i++)
+			items[i] = other.items[i];
+	
+	}
+	~Menu() //deletes the pointer array
+	{
+		delete[]items;
+	}
 
-	int getCount()const;//returns how many items are currently in the menu
-	int getCapacity()const;//returns how many items could the menu hold
+	bool addItem(MenuItem* item)//adds an item to the menu and checks if the menu is full or the item is null
+	{
+		if (count >= capacity) return false;
+		for (int i = 0; i < count; i++)
+		{
+			if (items[i]->getItemCode() == item->getItemCode())
+				return false;
+		}
+
+		items[count] = item;
+		count++;
+		return true;
+		
+	}
+	MenuItem* getItem(int position)const//this function will return the place of the current item or it will return nullptr if the place is wrong
+	{
+		return items[position];
+	}
+
+
+	void setCount(int count_)//setting the current number of items in menu
+	{
+		count = count_;
+	}
+
+	int getCount()const//returns how many items are currently in the menu
+	{
+		return count;
+	}
+	int getCapacity()const//returns how many items could the menu hold
+	{
+		return capacity;
+	}
+	static int getMaxCapacity() //static accessor
+	{
+		return max_capacity;
+	}
+
+	Money calcPortVal() const
+	{
+		Money total = 0;
+
+		for (int i = 0; i < count; i++)
+		{
+			Money itemValue = items[i]->getPrice().Multiplication(items[i]->getItemStock());
+			total = total.Addition(itemValue);
+		}
+
+		return total;
+	}
+
+	void printMenu()
+	{
+
+	}
 };
-
 
