@@ -1,4 +1,3 @@
-
 //Group members:
 // Layan Seyam 20250326
 // Rania Aldouri 20251148
@@ -9,9 +8,10 @@
 #include <string>
 #include <iostream>
 #include "Money.h"
+#include "MenuItem.h"
 
 using namespace std;
-class Drink {
+class Drink: public MenuItem {
 	char size; // small or regular or large
 	string temperature; // iced or hot
 
@@ -54,13 +54,21 @@ public:
 	string getTemp()const { // returns the tempareture of the drink (iced / hot)
 		return temperature;
 	}
-	Money calcPrice(const Money& price, int amount)const {
-	
+
+	virtual Money calcPrice(int quantity) const
+	{
+		Money total = MenuItem::calcPrice(quantity);
+
+		if (size=='l'){
+			Money extra(0, 500);
+			total = total.Addition(extra.Multiplication(quantity));
+		}
+
+		return total;
 	}
 
 
-		//price a given quantity (item price * quantity)
-		//phase 2 requires to add an additional 0.5 charge for large drinks
+
 	};
 
 	
