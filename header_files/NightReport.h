@@ -29,9 +29,12 @@ public:
 
         for(const Table& a : restaurant.tables){
             if (a.wasUsed()){
-                cout << "Table " << a.getNumber() << "used: " << a.getGuestsServed() << "guest(s) in paid groups " << endl;
+                cout << "Table " << a.getNumber() << " used: " << a.getGuestsServed() << " guest(s) in paid groups " << endl;
+                
             }
         }
+        cout<< "Distinct tables used: " << countUsedTables(restaurant) << "| Guests served (paid groups): " << countGuestsServed(restaurant) << endl;
+    }
         // Prints the evening report, lists each used table once, and the totals
 
     int countUsedTables(const Restaurant& restaurant) const{
