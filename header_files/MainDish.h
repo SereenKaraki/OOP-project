@@ -18,62 +18,56 @@ class MainDish : public MenuItem, public Rating
     int preparationTime; //preparation time in minutes
 
 public:
-    MainDish() //default constructor
-        : MenuItem(), Rating(), spiceLevel(0), preparationTime(10) {
-        cout << "[create] MainDish" << endl; //prints main dish creation message
+    MainDish() :MenuItem(),Rating()
+    {
+      spiceLevel=0;
+      preparationTime=10;
     }
 
-    MainDish(int spiceLevel_, int preparationTime_) //parameterized constructor with spice level and preparation time
-        : MenuItem(), Rating(), spiceLevel(0), preparationTime(10) {
+    MainDish(const Money& price, int stock, const char* name,
+             const char* desc, int spiceLevel_, int preparationTime_):MenuItem(price, stock, name, desc),Rating()
+    {   
+        spiceLevel=0;
+        preparationTime=10;
         setSpiceLevel(spiceLevel_);
         setTime(preparationTime_);
         cout << "[create] MainDish" << endl; //prints main dish creation message
     }
 
-    MainDish(string itemName, const Money& itemPrice, int itemPortions, const char* desc,
-             int spiceLevel_, int preparationTime_) //full constructor forwarding base item data
-        : MenuItem(itemName, itemPrice, itemPortions, desc),
-          Rating(),
-          spiceLevel(0),
-          preparationTime(10) {
-        setSpiceLevel(spiceLevel_);
-        setTime(preparationTime_);
-        cout << "[create] MainDish" << endl; //prints main dish creation message
-    }
-
+   
     ~MainDish() {
         cout << "[destroy] MainDish" << endl; //prints main dish destruction message
     }
 
-    void setSpiceLevel(int spiceLevel_) { //sets spice level if within valid range (0-3)
-        if (spiceLevel_ >= 0 && spiceLevel_ <= 3) {
+    void setSpiceLevel(int spiceLevel_)
+    { //sets spice level if within valid range (0-3)
+        if (spiceLevel_ >= 0 && spiceLevel_ <= 3) 
             spiceLevel = spiceLevel_;
-        }
     }
 
-    void setTime(int preparationTime_) { //sets preparation time in minutes
-        if (preparationTime_ > 0) {
+    void setTime(int preparationTime_)
+    { //sets preparation time in minutes
+        if (preparationTime_ > 0) 
             preparationTime = preparationTime_;
-        }
+        
     }
 
-    int getSpiceLevel() const { //returns the spice level
+    int getSpiceLevel() const 
+    { //returns the spice level
         return spiceLevel;
     }
 
-    int getTime() const { //returns the preparation time in minutes
+    int getTime() const 
+    { //returns the preparation time in minutes
         return preparationTime;
     }
 
-    virtual void printDetails() const  { //prints shared item details followed by dish details
+    void printDetails() const  
+    { //prints shared item details followed by dish details
         MenuItem::printDetails();
-        cout << " | spice " << spiceLevel << "/3 | prep " << preparationTime << " min";
+        cout << " Spice Level: " << spiceLevel << "Preparation Time(min):" << preparationTime << endl;
+        printRatingSummary();
     }
 
-    void displayDish() const { //displays main dish details
-        printDetails();
-        cout << " | ";
-        printRatingSummary();
-        cout << endl;
-    }
+ 
 };
