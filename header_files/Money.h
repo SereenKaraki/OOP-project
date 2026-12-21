@@ -55,8 +55,13 @@ public:
 	}
 	Money Division(int number)const
 	{
-		if (number != 0) return Money(0, fils / number);
-		else cout << "Error!" << endl;
+		if (number != 0) 
+			return Money(0, fils / number);
+		else 
+		{	
+			cout << "Error!" << endl;
+			return Money();
+		}
 	}
 	int compareTo(const Money& source)const 
 	{
