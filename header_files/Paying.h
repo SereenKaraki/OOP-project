@@ -22,9 +22,9 @@ bool addTip(Money& bill, int percentage = 0)
 }
 
 //splits final bill equally among number of people into shares[] gives leftover fils to the first shares(returns false if numPeople < 1 or exceeds maxShare)
-bool splitBill(const Money & final, int numPeople, Money shares[], int max)
+bool splitBill(const Money & final, int numPeople, Money shares[], int maxShare)
 {
-	if (numPeople <= 0 || numPeople > max || shares == nullptr || final.getFils() < 0)
+	if (numPeople <= 0 || numPeople > maxShare || shares == nullptr || final.getFils() < 0)
 		return false;
 
 	int total = final.getFils();
