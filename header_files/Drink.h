@@ -20,12 +20,16 @@ public:
 		size = 's';
 		temperature = "hot";
 	}
-	Drink(char size, const string temp) { //paramterized constructor
-		this->size = 's';
-		temperature = "hot";
-		setSize(size);
-		setTemp(temp);
+
+	Drink(const Money& price, int stock, const char* name,
+      	  const char* desc, char size_, const string temp_): MenuItem(price, stock, name, desc)
+	{ 	
+		size = 's';
+    	temperature = "hot";
+		setSize(size_);
+    	setTemp(temp_);
 	}
+
 	~Drink(); //destructor
 
 	//setters
@@ -55,11 +59,15 @@ public:
 		return temperature;
 	}
 
-	virtual Money calcPrice(int quantity) const
-	{
+	 Money calcPrice(int quantity) const
+	{	
+		if (quantity <= 0) 
+        return Money();
+
 		Money total = MenuItem::calcPrice(quantity);
 
-		if (size=='l'){
+		if (size=='l')
+		{
 			Money extra(0, 500);
 			total = total.Addition(extra.Multiplication(quantity));
 		}
@@ -67,8 +75,14 @@ public:
 		return total;
 	}
 
+	void printDetails() const 
+	{
+    	MenuItem::printDetails();
 
+    	cout << "Drink size: " << size << endl;
+    	cout << "Temperature: " << temperature << endl;
+	}
 
-	};
+};
 
 	
