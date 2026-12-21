@@ -45,7 +45,7 @@ bool splitBill(const Money & final, int numPeople, Money shares[], int max)
 void printReceipt(const MenuItem& item, int quantity, const Money& lineTotal) 
 {
 	if (quantity <= 0)
-		return;
+		cout<<"Invalid!!"<<endl;
 
 	cout << quantity << " x " << item.getName() << " = ";
 	lineTotal.printMoney();
