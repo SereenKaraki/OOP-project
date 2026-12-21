@@ -18,17 +18,21 @@ class Menu
 public:
 	Menu(int capacity_)
 	{	
+		 if (capacity_ >= 1 && capacity_ <= max_capacity)
+        	capacity = capacity_;
+    	else
+        	capacity = max_capacity;
+
 		items = new MenuItem*[capacity_];
-		this->capacity = capacity_;
 		count = 0;
 	}
 
-	Menu(const Menu& other)//CC that makes a copy of the menu 
+	Menu(const Menu& other)//CC that makes a deep copy of the menu 
 	{
 		capacity = other.capacity;
 		count = other.count;
 
-		items = new MenuItem * [capacity];
+		items = new MenuItem * [capacity]; //new pointer array
 		for (int i = 0; i < count; i++)
 			items[i] = other.items[i];
 	
@@ -40,7 +44,9 @@ public:
 
 	bool addItem(MenuItem* item)//adds an item to the menu and checks if the menu is full or the item is null
 	{
-		if (count >= capacity) return false;
+		if (count >= capacity) 
+			return false;
+		
 		for (int i = 0; i < count; i++)
 		{
 			if (items[i]->getItemCode() == item->getItemCode())
@@ -55,12 +61,6 @@ public:
 	MenuItem* getItem(int position)const//this function will return the place of the current item or it will return nullptr if the place is wrong
 	{
 		return items[position];
-	}
-
-
-	void setCount(int count_)//setting the current number of items in menu
-	{
-		count = count_;
 	}
 
 	int getCount()const//returns how many items are currently in the menu
@@ -89,9 +89,13 @@ public:
 		return total;
 	}
 
-	void printMenu()
+	void printMenu()const
 	{
-
+		for (int i = 0; i < count; i++) 
+        	items[i]->MenuItem::printDetails();
+		
+		cout << "\nTotal portions value: ";
+    	calcPortVal().printMoney();
 	}
 };
 
