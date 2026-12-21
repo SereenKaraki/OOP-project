@@ -16,8 +16,10 @@ private:
     // relationship is INHERITANCE not composition, so there shouldn't be a rating data member or functions
 public:
     Dessert():MenuItem(),Rating(), HasNuts(false){}                     
-    Dessert(const Money& p, int stock, const char* name, const char* desc, bool hasNuts)
-: MenuItem(p, stock, name, desc), HasNuts(hasNuts) {
+    Dessert(const Money& p, int stock, const char* name, const char* desc, bool hasNuts_)
+: MenuItem(p, stock, name, desc)
+    {
+        HasNuts=HasNuts_;
     }       
     ~Dessert() {}                                                 
     bool getHasNuts()const { return HasNuts; }
@@ -25,12 +27,17 @@ public:
 
     // every 3rd portion is free (3 portions cost the price of 2)
 
-    Money calcPrice(const Money& price, int quantity) const {
+    Money calcPrice(int quantity) const
+    {
         if (quantity <= 0) {
             return Money(0, 0);}
         int finalQuantity = quantity - quantity / 3;
-            //return getPrice().Multiplication(finalQuantity);
-          return MenuItem::calcPrice(finalQuantity);
-            
+        return MenuItem::calcPrice(finalQuantity);
+    }
+
+    void printDetails()const
+    {
+        MenuItem::printDetails();
+        cout<<"Dessert contains nuts:"<<HasNuts<<endl;
     }
 };
