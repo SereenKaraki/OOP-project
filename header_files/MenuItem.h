@@ -6,8 +6,8 @@
 // Sereen Alkaraki 20250293
 #pragma once
 #include "Money.h"
-#include <string>
-using namepsace std;
+#include <iostream>
+using namespace std;
 
 class MenuItem {
 private:
@@ -21,7 +21,10 @@ private:
 
 public:
     //constructors
-    MenuItem() : price(Money()), itemStock(0), itemCode(nextCode++) {
+    MenuItem() :itemCode(nextCode++)
+    {   
+        price = Money();
+        itemStock = 0;
         liveCount++;
         ItemName[0] = 0;
         description = new char[1];
@@ -30,32 +33,34 @@ public:
 
     }
 
-    MenuItem(const Money& p, const int item_stock, const char* name, const char* desc) :
-        price(p), itemStock(0), itemCode(nextCode++)
-    {
+    MenuItem(const Money& p, const int item_stock, const char* name, const char* desc) :itemCode(nextCode++)
+    {   
+        price = p;
+        itemStock = item_stock;
         liveCount++;
-        //itemName
+
         int i = 0;
-        while (name[i] != '\0' && i < 50) {
+        while (name[i] != '\0' && i < 50) 
+        {
             ItemName[i] = name[i];
             i++;
         }
         ItemName[i] = '\0';
-        //description
+
+      
         int j = 0;
         int size = 0;
-        while (description[size] != '\0')
-        {
+        while (desc[size] != '\0') 
             size++;
-        }
+
         description = new char[size + 1];
-        while (j < size) {
+        while (j < size) 
+        {
             description[j] = desc[j];
             j++;
         }
-
         description[j] = '\0';
-        //setting itemstock
+
         if (item_stock >= 0) {
             itemStock = item_stock;
         }
@@ -64,7 +69,7 @@ public:
 
     }
 
-    MenuItem(const MenuItem& other) :price(other.price), itemStock(other.itemStock), itemCode(nextCode++) {
+    MenuItem(const MenuItem& other) : itemCode(nextCode++) {
         int i = 0;
         while (other.ItemName[i] != '\0')
         {
@@ -77,17 +82,12 @@ public:
         // Copy the description
         int size = 0;
 
-        while (other.description[size] != '\0')
-        {
+        while (other.description[size] != '\0') 
             size++;
-        }
 
         description = new char[size + 1];
-
         for (int j = 0; j < size; j++)
-        {
             description[j] = other.description[j];
-        }
 
         description[size] = '\0';
 
@@ -101,7 +101,7 @@ public:
 
 
 
-    ~MenuItem() { //destructor, releases dynamically allocated description and decrements liveCount
+    virtual ~MenuItem() { //destructor, releases dynamically allocated description and decrements liveCount
         cout << "MenuItem " << itemCode << "(" << ItemName << ")" << "is destroyed" << endl;
         liveCount--;
         delete[] description;
@@ -120,10 +120,10 @@ public:
         return *this;
     }
 
-    MenuItem& setDescription(const char* desc) {
+    MenuItem& setDescription(const char* desc) 
+    {
         delete[] description;
         int size = 0;
-        int j = 0;
         while (desc[size] != '\0')
         {
             size++;
@@ -131,9 +131,9 @@ public:
 
         description = new char[size + 1];
 
-        for (int j = 0; j < size; j++)
+        for (int i = 0; i < size; i++)
         {
-            description[j] = desc[j];
+            description[i] = desc[i];
         }
 
         description[size] = '\0';
@@ -170,8 +170,8 @@ public:
         itemStock += amount;
         return true;
     }
-    bool removePortions(int amount=1) {
-        if (amount <= 0|| amount>itemStock) {
+    bool removePortions(int amount = 1) {
+        if (amount <= 0 || amount > itemStock) {
             return false;
         }
         itemStock -= amount;
