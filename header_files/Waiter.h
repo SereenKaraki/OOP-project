@@ -17,33 +17,37 @@ private:
     string name;        // waiter's name
 
 public:
-    Waiter(int id = 0, string waiterName = "")
-        : Rating(), waiterId(id), name(waiterName) {
+    Waiter(int id, string name_ ): Rating()
+    {    
+        waiterId=id;
+        name=name_;
         cout << "[create] Waiter #" << waiterId << endl;
     }
 
-    ~Waiter() {
+    ~Waiter() 
+    {
         cout << "[destroy] Waiter #" << waiterId << endl;
     }
 
-    void setName(string waiterName) {
+    void setName(string waiterName) 
+    {
         name = waiterName;
     }
 
-    int getWaiterId() const {
+    int getWaiterId() const 
+    {
         return waiterId;
     }
 
-    string getName() const {
+    string getName() const 
+    {
         return name;
     }
 
-    void printWaiterInfo() const {
-        cout << "Waiter #" << waiterId;
-        if (!name.empty()) {
-            cout << " (" << name << ")";
-        }
-        cout << " | ";
+    void printWaiterInfo() const 
+    {
+        cout << "Waiter #" << waiterId << endl;
+        cout << "Name: " << name << endl;
         printRatingSummary();
         cout << endl;
     }
