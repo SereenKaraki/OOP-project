@@ -17,9 +17,8 @@ private:
     string name;        // waiter's name
 
 public:
-    Waiter(int id, string name_ ): Rating()
+    Waiter(int id, string name_ ): Rating(),waiterId(id)
     {    
-        waiterId=id;
         name=name_;
         cout << "[create] Waiter #" << waiterId << endl;
     }
