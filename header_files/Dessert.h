@@ -10,14 +10,14 @@
 #include "Rating.h"
 using namespace std;
 
-class Dessert :public Rating, public MenuItem {
+class Dessert :public MenuItem,public Rating {
 private:
     bool HasNuts;
     // relationship is INHERITANCE not composition, so there shouldn't be a rating data member or functions
 public:
-    Dessert() :MenuItem(), Rating(), HasNuts(false) 
+    Dessert() :MenuItem(), Rating(), HasNuts(false)
     {
-        cout << "[create] Drink" << endl;
+        cout << "[create] Dessert" << endl;
     }
     Dessert(const Money& p, int stock, const char* name, const char* desc, bool hasNuts_)
         : MenuItem(p, stock, name, desc), Rating()
@@ -25,7 +25,7 @@ public:
         HasNuts = hasNuts_;
         cout << "[create] Dessert" << endl;
     }
-    ~Dessert() 
+    ~Dessert()
     {
         cout << "[destroy] Dessert" << endl;
     }
@@ -40,16 +40,16 @@ public:
             return Money(0, 0);
         }
         int finalQuantity = quantity - quantity / 3;
-        cout << "(" << finalQuantity << "paid ," << quantity- finalQuantity << "free )";
+        cout << "(" << finalQuantity << "paid ," << quantity - finalQuantity << "free )";
         cout << "=";
         return MenuItem::calcPrice(finalQuantity);
-       
-        
+
+
     }
 
     void printDetails()const
     {
         MenuItem::printDetails();
-        cout << "Dessert contains nuts:" << HasNuts << endl;
+        cout << " | " << (HasNuts ? "contains nuts" : "no nuts") << endl;
     }
 };
