@@ -11,7 +11,7 @@
 #include "Rating.h"
 using namespace std;
 
-class Waiter : public Rating 
+class Waiter : public Rating
 {
 private:
     const int waiterId; // unchanging waiter staff number
