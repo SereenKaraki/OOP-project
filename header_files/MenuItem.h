@@ -21,26 +21,23 @@ private:
 
 public:
     //constructors
-    MenuItem() :itemCode(nextCode++)
-    {
+    MenuItem() :itemCode(nextCode++){
         price = Money();
         itemStock = 0;
         ItemName[0] = 0;
         description = new char[1];
         description[0] = 0;
-        cout << "[create] MenuItem #" << itemCode << "(Unnamed)"<< endl;
+        cout << "[create] MenuItem #" << itemCode << " (Unnamed)" << endl;
         liveCount++;
     }
 
-    MenuItem(const Money& p, const int item_stock, const char* name, const char* desc) :itemCode(nextCode++)
-    {
+    MenuItem(const Money& p, const int item_stock, const char* name, const char* desc) :itemCode(nextCode++){
         price = p;
         itemStock = item_stock;
         liveCount++;
 
         int i = 0;
-        while (name[i] != '\0' && i < 50)
-        {
+        while (name[i] != '\0' && i < 50){
             ItemName[i] = name[i];
             i++;
         }
@@ -53,8 +50,7 @@ public:
             size++;
 
         description = new char[size + 1];
-        while (j < size)
-        {
+        while (j < size){
             description[j] = desc[j];
             j++;
         }
@@ -64,14 +60,13 @@ public:
             itemStock = item_stock;
         }
         else { itemStock = 0; }
-        cout << "[create] MenuItem #" << itemCode << "(" << ItemName << ")" << endl;
+        cout << "[create] MenuItem #" << itemCode << " (" << ItemName << ")" << endl;
 
     }
 
     MenuItem(const MenuItem& other) : itemCode(nextCode++) {
         int i = 0;
-        while (other.ItemName[i] != '\0')
-        {
+        while (other.ItemName[i] != '\0'){
             ItemName[i] = other.ItemName[i];
             i++;
         }
@@ -94,16 +89,16 @@ public:
         price = other.price;
         itemStock = other.itemStock;
         liveCount++;
-        cout << "[create] MenuItem #" << itemCode << "("<<ItemName<<")" << endl;
+        cout << "[create] MenuItem #" << itemCode << " (" << ItemName << ")" << endl;
 
     }
 
 
 
-    virtual ~MenuItem() 
-    { //destructor, releases dynamically allocated description and decrements liveCount
+    virtual ~MenuItem(){
+     //destructor, releases dynamically allocated description and decrements liveCount
         liveCount--;
-        cout << "[destroy] MenuItem #" << itemCode << "(" << ItemName << ")" << endl;
+        cout << "[destroy] MenuItem #" << itemCode << " (" << ItemName << ")" << endl;
         delete[] description;
 
     }
@@ -120,8 +115,7 @@ public:
         return *this;
     }
 
-    MenuItem& setDescription(const char* desc)
-    {
+    MenuItem& setDescription(const char* desc){
         delete[] description;
         int size = 0;
         while (desc[size] != '\0')
@@ -140,8 +134,7 @@ public:
         return *this;
     }
 
-    MenuItem& setPrice(const Money& price)
-    {
+    MenuItem& setPrice(const Money& price){
         if (price.getFils() >= 0)
             this->price = price;
         else
@@ -183,19 +176,14 @@ public:
         return true;
     }
 
-    virtual void printDetails() const
-    {
-        cout << "Item Code: " << itemCode << endl;
-        cout << "Name: " << ItemName << endl;
-        cout << "Description: " << description << endl;
-
-        cout << "Price: ";
+    virtual void printDetails() const{
+        cout << "#" << itemCode << " " << ItemName << " | ";
         price.printMoney();
-
-        cout << "Available Portions: " << itemStock << endl;
+        cout << " base | stock " << itemStock << " | ";
+        cout << description;
     }
-    virtual Money calcPrice(int quantity) const
-    {
+
+    virtual Money calcPrice(int quantity) const{
         if (quantity <= 0)
             return Money();
 
