@@ -7,24 +7,26 @@
 #pragma once
 #include "MenuItem.h"
 
-class Menu 
-{ 
+class Menu
+{
 
 	MenuItem** items;//a dynamic array of pointers each element in the array will point to one menuitem in the menu
 	//it points to the pointer array
-	static const int max_capacity=50;//this variable is responsible for how many items should be in the menu
+	static const int max_capacity = 50;//this variable is responsible for how many items should be in the menu
 	int capacity;//this variable is responsible for how many items should be in the menu
 	int count;//this variable will count how many items are stored in the menu currently
 public:
 	Menu(int capacity_)
-	{	
-		 if (capacity_ >= 1 && capacity_ <= max_capacity)
-        	capacity = capacity_;
-    	else
-        	capacity = max_capacity;
+	{
+		if (capacity_ >= 1 && capacity_ <= max_capacity)
+			capacity = capacity_;
+		else
+			capacity = max_capacity;
 
-		items = new MenuItem*[capacity_];
+		items = new MenuItem * [capacity];
 		count = 0;
+
+		cout << "[create] Menu (capacity " << capacity<< ")" << endl;
 	}
 
 	Menu(const Menu& other)//CC that makes a deep copy of the menu 
@@ -35,18 +37,20 @@ public:
 		items = new MenuItem * [capacity]; //new pointer array
 		for (int i = 0; i < count; i++)
 			items[i] = other.items[i];
-	
+		cout << "[create] Menu (copy)" << endl;
+
 	}
 	~Menu() //deletes the pointer array
 	{
 		delete[]items;
+		cout << "[destroy] Menu (pointer array only)" << endl;
 	}
 
 	bool addItem(MenuItem* item)//adds an item to the menu and checks if the menu is full or the item is null
 	{
-		if (count >= capacity) 
+		if (count >= capacity || item==nullptr)
 			return false;
-		
+
 		for (int i = 0; i < count; i++)
 		{
 			if (items[i]->getItemCode() == item->getItemCode())
@@ -56,7 +60,7 @@ public:
 		items[count] = item;
 		count++;
 		return true;
-		
+
 	}
 	MenuItem* getItem(int position)const//this function will return the place of the current item or it will return nullptr if the place is wrong
 	{
@@ -89,13 +93,18 @@ public:
 		return total;
 	}
 
-	void printMenu()const
+	void printMenu() const
 	{
-		for (int i = 0; i < count; i++) 
-        	items[i]->MenuItem::printDetails();
-		
-		cout << "\nTotal portions value: ";
-    	calcPortVal().printMoney();
+		for (int i = 0; i < count; i++)
+		{
+			cout << "  " << i + 1 << ". #"<< items[i]->getItemCode() << " "<< items[i]->getName() << " | ";
+			items[i]->getPrice().printMoney();
+			cout << " base | stock "<< items[i]->getItemStock() << " | "<< items[i]->getDescription() << endl;
+		}
+
+		cout << "Stock value at base prices: ";
+		calcPortVal().printMoney();
+		cout << endl;
 	}
 };
 
