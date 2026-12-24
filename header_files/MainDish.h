@@ -65,7 +65,7 @@ public:
     void printDetails() const
     { //prints shared item details followed by dish details
         MenuItem::printDetails();
-        cout << " Spice Level: " << spiceLevel << "Preparation Time(min):" << preparationTime << endl;
+        cout << " | spice " << spiceLevel << "/3 | prep " << preparationTime << " min" << endl;        
         printRatingSummary();
     }
 
