@@ -43,7 +43,10 @@ public:
     }
 
     //destructor
-    ~Restaurant() = default;
+    ~Restaurant()
+    {
+        cout << "[destroy] Restaurant" << endl;
+    }
 
     //returns the house special item code
     int getHouseSpecial()const { return HouseSpecialID; }
