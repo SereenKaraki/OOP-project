@@ -40,7 +40,7 @@ public:
 	}
 
 	//parametrized constructor
-	Table(int tableNumber_, int seatCapacity_, int groupSize_):Table()
+	Table(int tableNumber_, int seatCapacity_, int groupSize_) :Table()
 	{
 		setTableNumber(tableNumber_);
 		setSeatCapacity(seatCapacity_);
