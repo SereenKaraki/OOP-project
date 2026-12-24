@@ -15,7 +15,7 @@ public:
 	Money(int dinars = 0, int fils_ = 0)
 	{
 		this->fils = dinars * 1000 + fils_;
-		
+
 	}
 
 	Money(const Money& source)
@@ -82,4 +82,3 @@ public:
 		cout << remainder << " JD";
 	}
 };
-
