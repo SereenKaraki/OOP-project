@@ -11,7 +11,7 @@
 
 //3 free non member functions
 //adds a percentage tip to the bill, returns false if percentage is negative(rounds down to whole fils)
-bool addTip(Money& bill, int percentage = 0) 
+bool addTip(Money& bill, int percentage = 0)
 {
 	if (percentage < 0 || bill.getFils() < 0)
 		return false;
@@ -42,10 +42,10 @@ bool splitBill(const Money & final, int numPeople, Money shares[], int maxShare)
 }
 
 //prints one receipt line with the item's name, quantity, and line total
-void printReceipt(const MenuItem& item, int quantity, const Money& lineTotal) 
+void printReceipt(const MenuItem& item, int quantity, const Money& lineTotal)
 {
 	if (quantity <= 0)
-		cout<<"Invalid!!"<<endl;
+		cout << "Invalid!!" << endl;
 
 	cout << quantity << " x " << item.getName() << " = ";
 	lineTotal.printMoney();
