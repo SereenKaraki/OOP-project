@@ -19,9 +19,9 @@ public:
         rating_count = 0;
         cout << "[create] Rating" << endl;
     }
-    ~Rating() //destructor
+    ~Rating() // destructor
     {
-        cout << "Rating object destroyed with Rating Sum= " << rating_sum << " and Rating Count= " << rating_count << endl;
+        cout << "[destroy] Rating" << endl;
     }
 
     int getRatingSum()const //rating sum getter
@@ -42,7 +42,7 @@ public:
         if (validRating(rating))
         {
             rating_sum += rating;
-            rating_count ++;
+            rating_count++;
             return true;
         }
         else
@@ -50,7 +50,7 @@ public:
             cout << rating << " stars refused; ";
             return false;
         }
-        
+
     }
 
     double calcAvg()const //calculates the average rating as a double
@@ -69,4 +69,3 @@ public:
     }
 
 };
-
