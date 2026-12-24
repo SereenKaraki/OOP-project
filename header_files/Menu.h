@@ -26,7 +26,7 @@ public:
 		items = new MenuItem * [capacity];
 		count = 0;
 
-		cout << "[create] Menu (capacity " << capacity<< ")" << endl;
+		cout << "[create] Menu (capacity " << capacity << ")" << endl;
 	}
 
 	Menu(const Menu& other)//CC that makes a deep copy of the menu 
@@ -48,7 +48,7 @@ public:
 
 	bool addItem(MenuItem* item)//adds an item to the menu and checks if the menu is full or the item is null
 	{
-		if (count >= capacity || item==nullptr)
+		if (count >= capacity || item == nullptr)
 			return false;
 
 		for (int i = 0; i < count; i++)
@@ -97,9 +97,9 @@ public:
 	{
 		for (int i = 0; i < count; i++)
 		{
-			cout << "  " << i + 1 << ". #"<< items[i]->getItemCode() << " "<< items[i]->getName() << " | ";
+			cout << "  " << i + 1 << ". #" << items[i]->getItemCode() << " " << items[i]->getName() << " | ";
 			items[i]->getPrice().printMoney();
-			cout << " base | stock "<< items[i]->getItemStock() << " | "<< items[i]->getDescription() << endl;
+			cout << " base | stock " << items[i]->getItemStock() << " | " << items[i]->getDescription() << endl;
 		}
 
 		cout << "Stock value at base prices: ";
@@ -107,4 +107,3 @@ public:
 		cout << endl;
 	}
 };
-
