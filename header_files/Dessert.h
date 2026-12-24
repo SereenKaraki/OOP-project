@@ -10,18 +10,25 @@
 #include "Rating.h"
 using namespace std;
 
-class Dessert:public Rating,public MenuItem {
+class Dessert :public Rating, public MenuItem {
 private:
     bool HasNuts;
     // relationship is INHERITANCE not composition, so there shouldn't be a rating data member or functions
 public:
-    Dessert():MenuItem(),Rating(), HasNuts(false){}                     
-    Dessert(const Money& p, int stock, const char* name, const char* desc, bool hasNuts_)
-: MenuItem(p, stock, name, desc)
+    Dessert() :MenuItem(), Rating(), HasNuts(false) 
     {
-        HasNuts=HasNuts_;
-    }       
-    ~Dessert() {}                                                 
+        cout << "[create] Drink" << endl;
+    }
+    Dessert(const Money& p, int stock, const char* name, const char* desc, bool hasNuts_)
+        : MenuItem(p, stock, name, desc), Rating()
+    {
+        HasNuts = hasNuts_;
+        cout << "[create] Dessert" << endl;
+    }
+    ~Dessert() 
+    {
+        cout << "[destroy] Dessert" << endl;
+    }
     bool getHasNuts()const { return HasNuts; }
     void setHasNuts(bool HasNuts) { this->HasNuts = HasNuts; }
 
@@ -30,14 +37,19 @@ public:
     Money calcPrice(int quantity) const
     {
         if (quantity <= 0) {
-            return Money(0, 0);}
+            return Money(0, 0);
+        }
         int finalQuantity = quantity - quantity / 3;
+        cout << "(" << finalQuantity << "paid ," << quantity- finalQuantity << "free )";
+        cout << "=";
         return MenuItem::calcPrice(finalQuantity);
+       
+        
     }
 
     void printDetails()const
     {
         MenuItem::printDetails();
-        cout<<"Dessert contains nuts:"<<HasNuts<<endl;
+        cout << "Dessert contains nuts:" << HasNuts << endl;
     }
 };
