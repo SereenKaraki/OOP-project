@@ -16,7 +16,7 @@ class Drink : public MenuItem {
 	string temperature; // iced or hot
 
 public:
-	 Drink() { //default constructor
+	Drink() { //default constructor
 		size = 's';
 		temperature = "hot";
 		cout << "[create] Drink" << endl;
@@ -29,6 +29,7 @@ public:
 		temperature = "hot";
 		setSize(size_);
 		setTemp(temp_);
+		cout << "[create] Drink" << endl;
 	}
 
 	virtual ~Drink()
@@ -78,18 +79,16 @@ public:
 			extra.printMoney();
 			cout << "=";
 		}
-		 
+
 		return total;
 	}
 
 	void printDetails() const
 	{
 		MenuItem::printDetails();
-
-		cout << "Drink size: " << size << endl;
-		cout << "Temperature: " << temperature << endl;
+		cout << " | " << (size == 'l' ? "large" : (size == 'r' ? "regular" : "small"))
+			<< ", " << temperature << endl;
 	}
 
 };
-
 
