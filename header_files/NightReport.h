@@ -15,33 +15,33 @@ public:
 
     // three public member functions
 
-    NightReport() 
+    NightReport()
     {
         cout << "[create] NightReport" << endl;
     }
-    ~NightReport() 
+    ~NightReport()
     {
         cout << "[destroy] NightReport" << endl;
     }
 
-    void printReport(const Restaurant& restaurant) const 
+    void printReport(const Restaurant& restaurant) const
     {
 
-        for (const Table& a : restaurant.tables) 
+        for (const Table& a : restaurant.tables)
         {
-            if (a.wasUsed()) 
-                cout << "Table " << a.getTableNumber() << " used: " << a.getTotalGuestsServed() << " guest(s) in paid groups " << endl;
+            if (a.wasUsed())
+                cout << " Table " << a.getTableNumber() << " used: " << a.getTotalGuestsServed() << " guest(s) in paid groups " << endl;
         }
-        cout << "Distinct tables used: " << countUsedTables(restaurant) << "| Guests served (paid groups): " << countGuestsServed(restaurant) << endl;
+        cout << "Distinct tables used: " << countUsedTables(restaurant) << " | Guests served (paid groups): " << countGuestsServed(restaurant) << endl;
     }
     // Prints the evening report, lists each used table once, and the totals
 
-    int countUsedTables(const Restaurant& restaurant) const 
+    int countUsedTables(const Restaurant& restaurant) const
     {
         int count = 0;
-        for (const Table& a : restaurant.tables) 
+        for (const Table& a : restaurant.tables)
         {
-            if (a.wasUsed()) 
+            if (a.wasUsed())
                 count++;
         }
         return count;
@@ -49,11 +49,11 @@ public:
 
     // Returns how many tables seated at least one group (counting each table once)
 
-    int countGuestsServed(const Restaurant& restaurant) const 
+    int countGuestsServed(const Restaurant& restaurant) const
     {
 
         int guest = 0;
-        for (const Table& a : restaurant.tables) 
+        for (const Table& a : restaurant.tables)
             guest += a.getTotalGuestsServed();
         return guest;
     }
@@ -61,5 +61,4 @@ public:
     // Returns how many guests finished paying (unpaid groups not counted)
 
 };
-
 
