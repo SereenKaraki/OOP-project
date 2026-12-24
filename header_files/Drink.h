@@ -11,26 +11,30 @@
 #include "MenuItem.h"
 
 using namespace std;
-class Drink: public MenuItem {
+class Drink : public MenuItem {
 	char size; // small or regular or large
 	string temperature; // iced or hot
 
 public:
-	Drink() { //default constructor
+	 Drink() { //default constructor
 		size = 's';
 		temperature = "hot";
+		cout << "[create] Drink" << endl;
 	}
 
 	Drink(const Money& price, int stock, const char* name,
-      	  const char* desc, char size_, const string temp_): MenuItem(price, stock, name, desc)
-	{ 	
+		const char* desc, char size_, const string temp_) : MenuItem(price, stock, name, desc)
+	{
 		size = 's';
-    	temperature = "hot";
+		temperature = "hot";
 		setSize(size_);
-    	setTemp(temp_);
+		setTemp(temp_);
 	}
 
-	~Drink(); //destructor
+	virtual ~Drink()
+	{
+		cout << "[destroy] Drink" << endl;
+	}
 
 	//setters
 	void setSize(char size) { //setsthe size of the drink (small / regular / large)
@@ -59,30 +63,33 @@ public:
 		return temperature;
 	}
 
-	 Money calcPrice(int quantity) const
-	{	
-		if (quantity <= 0) 
-        return Money();
+	Money calcPrice(int quantity) const
+	{
+		if (quantity <= 0)
+			return Money();
 
 		Money total = MenuItem::calcPrice(quantity);
 
-		if (size=='l')
+		if (size == 'l')
 		{
 			Money extra(0, 500);
 			total = total.Addition(extra.Multiplication(quantity));
+			cout << "+";
+			extra.printMoney();
+			cout << "=";
 		}
-
+		 
 		return total;
 	}
 
-	void printDetails() const 
+	void printDetails() const
 	{
-    	MenuItem::printDetails();
+		MenuItem::printDetails();
 
-    	cout << "Drink size: " << size << endl;
-    	cout << "Temperature: " << temperature << endl;
+		cout << "Drink size: " << size << endl;
+		cout << "Temperature: " << temperature << endl;
 	}
 
 };
 
-	
+
