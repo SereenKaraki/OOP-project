@@ -11,43 +11,44 @@
 #include "Rating.h"
 using namespace std;
 
-class Waiter : public Rating {
+class Waiter : public Rating 
+{
 private:
     const int waiterId; // unchanging waiter staff number
     string name;        // waiter's name
 
 public:
-    Waiter(int id, string name_ ): Rating(),waiterId(id)
-    {    
-        name=name_;
+    Waiter(int id, string name_) : Rating(), waiterId(id)
+    {
+        name = name_;
         cout << "[create] Waiter #" << waiterId << endl;
     }
 
-    ~Waiter() 
+    ~Waiter()
     {
         cout << "[destroy] Waiter #" << waiterId << endl;
     }
 
-    void setName(string waiterName) 
+    void setName(string waiterName)
     {
         name = waiterName;
     }
 
-    int getWaiterId() const 
+    int getWaiterId() const
     {
         return waiterId;
     }
 
-    string getName() const 
+    string getName() const
     {
         return name;
     }
 
-    void printWaiterInfo() const 
+    void printWaiterInfo() const
     {
         cout << "Waiter #" << waiterId << endl;
         cout << "Name: " << name << endl;
-        printRatingSummary();
+        Rating::printRatingSummary();
         cout << endl;
     }
 };
